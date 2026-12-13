@@ -225,7 +225,7 @@ static StructProto *getloadedproto(hksc_State *H, Table *t, short id,
   if (ttisnil(res)) {
     luaD_setferror(H, "Error when loading structure prototype '%s': "
                    "unknown structure type referenced from id (%d) for "
-                    "slot '%s'", protoname, slotname, cast_int(id));
+                    "slot '%s'", protoname, cast_int(id), slotname);
     return NULL;
   }
   return getproto(rawuvalue(res));
