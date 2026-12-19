@@ -99,7 +99,7 @@ static Node *hashnum (const Table *t, lua_Number n) {
 ** hash for keys which are not numbers or strings
 */
 static Node *hashgeneric (const Table *t, void *p) {
-  lu_int32 hash = cast(lu_int32, cast(size_t, p) >> 3) * 0x9e3779b1u;
+  lu_int32 hash = cast(lu_int32, cast(size_t, p) / sizeof(p)) * 0x9e3779b1u;
   return gnode(t, hash % sizenode(t));
 }
 
